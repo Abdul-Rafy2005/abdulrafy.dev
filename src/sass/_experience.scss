@@ -15,25 +15,6 @@
     padding: 0 3rem;
   }
 
-  &__heading {
-    &:before {
-      position: absolute;
-      content: '';
-      border-bottom: 18px solid $color-red;
-      width: 16rem;
-      display: block;
-      margin: 0 auto;
-      position: relative;
-      left: 3.5rem;
-      top: 6.3rem;
-      z-index: -1;
-
-      @media (max-width: 770px) {
-        border-bottom: 14px solid $color-red;
-      }
-    }
-  }
-
   &__content {
     width: 100%;
     max-width: 800px;
@@ -66,10 +47,13 @@
     &-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
+      align-items: flex-start;
       gap: 0.5rem 1.5rem;
       margin-bottom: 0.6rem;
+
+      @media (max-width: 550px) {
+        flex-wrap: wrap;
+      }
     }
 
     &-role {

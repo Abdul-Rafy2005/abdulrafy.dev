@@ -11,7 +11,7 @@ window.onload = function () {
 // loads in about section on scroll
 function aboutFadeIn(entries, observer) {
   entries.forEach((entry) => {
-    if (entry.isIntersecting && document.body.scrollWidth > 1300) {
+    if (entry.isIntersecting && document.body.scrollWidth > 950) {
       // console.log('yo');
       // fade in bio
       document.querySelector('.profile').classList.add('profile__fade-in');
@@ -111,53 +111,104 @@ let observer = new IntersectionObserver(aboutFadeIn, options);
 observer.observe(document.querySelector('.about__content'));
 
 // navigation items in nav bar
+const navList = document.querySelector('.navigation');
 const navLinks = document.querySelectorAll('.navigation__item');
 
-// change highlighted nav link depending on page position
-function navFadeIn(entries, observer) {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      // console.log(entry.target.id);
+const navPill = document.createElement('span');
+navPill.className = 'navigation__pill';
+navPill.setAttribute('aria-hidden', 'true');
+if (navList) {
+  navList.prepend(navPill);
+}
 
-      navLinks.forEach((link) => {
-        link.classList.remove('navigation__item--active');
-      });
+let isHoveringNav = false;
 
-      document
-        .querySelector(`#nav-${entry.target.id}`)
-        .classList.add('navigation__item--active');
-    }
+function moveNavPill(target) {
+  if (!target || !navPill) return;
+  navPill.style.width = `${target.offsetWidth}px`;
+  navPill.style.transform = `translateX(${target.offsetLeft}px)`;
+  navPill.style.opacity = '1';
+}
+
+navLinks.forEach((item) => {
+  item.addEventListener('mouseenter', () => {
+    isHoveringNav = true;
+    moveNavPill(item);
+  });
+});
+
+if (navList) {
+  navList.addEventListener('mouseleave', () => {
+    isHoveringNav = false;
+    moveNavPill(document.querySelector('.navigation__item--active'));
   });
 }
 
-// projects section is a lot longer and needs custom settings
-function navFadeInProjects(entries, observer) {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      // console.log(entry.target.id);
+window.addEventListener('resize', () => {
+  if (!isHoveringNav) {
+    moveNavPill(document.querySelector('.navigation__item--active'));
+  }
+});
 
-      navLinks.forEach((link) => {
-        link.classList.remove('navigation__item--active');
-      });
+// initialize pill on initial active item
+requestAnimationFrame(() => {
+  moveNavPill(document.querySelector('.navigation__item--active'));
+});
 
-      document
-        .querySelector(`#nav-${entry.target.id}`)
-        .classList.add('navigation__item--active');
+const navSections = ['hero', 'about', 'experience', 'education', 'projects', 'contact']
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
+
+let activeSectionId = 'hero';
+let scrollTicking = false;
+
+function updateActiveNav() {
+  scrollTicking = false;
+  if (!navSections.length) return;
+
+  const atBottom =
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+  let current = navSections[0].id;
+
+  if (atBottom) {
+    current = navSections[navSections.length - 1].id;
+  } else {
+    const triggerY = window.innerHeight * 0.35;
+    for (const section of navSections) {
+      if (section.getBoundingClientRect().top <= triggerY) {
+        current = section.id;
+      }
     }
+  }
+
+  if (current === activeSectionId) return;
+  activeSectionId = current;
+
+  navLinks.forEach((link) => {
+    link.classList.remove('navigation__item--active');
   });
+
+  const activeItem = document.querySelector(`#nav-${current}`);
+  if (activeItem) {
+    activeItem.classList.add('navigation__item--active');
+    if (!isHoveringNav) {
+      moveNavPill(activeItem);
+    }
+  }
 }
 
-let observerNav = new IntersectionObserver(navFadeIn, options);
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateActiveNav);
+    }
+  },
+  { passive: true }
+);
 
-observerNav.observe(document.querySelector('#hero'));
-observerNav.observe(document.querySelector('#about'));
-observerNav.observe(document.querySelector('#experience'));
-observerNav.observe(document.querySelector('#education'));
-observerNav.observe(document.querySelector('#contact'));
-
-let observerNavProjects = new IntersectionObserver(navFadeInProjects, options2);
-
-observerNavProjects.observe(document.querySelector('#projects'));
+updateActiveNav();
 
 // parralax scrolling effect on hero canvas
 

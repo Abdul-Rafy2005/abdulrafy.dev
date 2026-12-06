@@ -1,3 +1,5 @@
+import rafayAvatar from './assets/rafay.jpeg';
+
 function initChatWidget() {
   const container = document.createElement('div');
   container.className = 'chat-widget';
@@ -9,10 +11,30 @@ function initChatWidget() {
     </button>
     <div class="chat-widget__window">
       <div class="chat-widget__header">
-        <span class="chat-widget__title">Ask me anything</span>
+        <div class="chat-widget__header-info">
+          <div class="chat-widget__avatar">
+            <img src="${rafayAvatar}" alt="Abdul Rafy" />
+          </div>
+          <div>
+            <div class="chat-widget__title">Ask me anything</div>
+            <div class="chat-widget__subtitle">
+              <span class="chat-widget__status-dot"></span>
+              Portfolio Assistant
+            </div>
+          </div>
+        </div>
         <button class="chat-widget__close" aria-label="Close chat">&times;</button>
       </div>
-      <div class="chat-widget__messages"></div>
+      <div class="chat-widget__messages">
+        <div class="chat-widget__msg chat-widget__msg--bot">
+          Hi! I'm Abdul Rafy's portfolio assistant. Ask me about his projects, backend stack, or experience.
+        </div>
+        <div class="chat-widget__suggestions">
+          <button type="button" class="chat-widget__chip">Tell me about ATIDEP</button>
+          <button type="button" class="chat-widget__chip">What's his tech stack?</button>
+          <button type="button" class="chat-widget__chip">Experience &amp; Education</button>
+        </div>
+      </div>
       <form class="chat-widget__form">
         <input
           class="chat-widget__input"
@@ -71,10 +93,13 @@ function initChatWidget() {
     return thinking;
   }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const text = input.value.trim();
+  const suggestionsEl = container.querySelector('.chat-widget__suggestions');
+
+  async function sendMessage(text) {
     if (!text) return;
+    if (suggestionsEl) {
+      suggestionsEl.remove();
+    }
 
     addMessage(text, 'user');
     input.value = '';
@@ -101,6 +126,17 @@ function initChatWidget() {
       thinkingEl.remove();
       addMessage('Could not reach the server. Please try again later.', 'bot');
     }
+  }
+
+  container.querySelectorAll('.chat-widget__chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      sendMessage(chip.textContent.trim());
+    });
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    sendMessage(input.value.trim());
   });
 }
 
