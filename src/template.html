@@ -273,6 +273,42 @@
 
       <div class="project project-right">
         <div class="project__info">
+          <h3 class="project__title">Feature Flag Multi-Region<br />Active-Passive Failover on AWS</h3>
+          <p class="project__description">Feature-flag service running active-passive across two AWS regions and tested by failing a region on purpose. Reads are served in both regions; writes go only to the primary, so a split brain cannot create two versions of a flag. Measured in AWS: 10,000 evaluations/s at 0% errors (p95 7.3 ms), 58 s failover from killing us-east-1 with 0 of 20 acknowledged writes lost, and ~0.5 s cross-region replication. Took the service from failing at 100 req/s to 10,000 req/s by finding a CPU death spiral in the DynamoDB HTTP client.</p>
+          <div class="project__tags">
+            <span class="project__tag">Java</span>
+            <span class="project__tag">Spring Boot</span>
+            <span class="project__tag">AWS ECS Fargate</span>
+            <span class="project__tag">DynamoDB Global Tables</span>
+            <span class="project__tag">Route 53</span>
+            <span class="project__tag">Redis</span>
+            <span class="project__tag">Terraform</span>
+            <span class="project__tag">k6</span>
+          </div>
+          <div class="project__links">
+            <a href="https://github.com/Abdul-Rafy2005/feature-flag-multiregion" target="_blank"
+              ><div class="project__live-2">learn more</div></a
+            >
+          </div>
+        </div>
+        <a href="https://github.com/Abdul-Rafy2005/feature-flag-multiregion" target="_blank">
+          <div class="project__image-container todo">
+            <div class="project__image-image">
+              <img src="./assets/feature-flag.png" alt="Load test dashboard: from 100 to 10,000 requests per second after the fix" />
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="project project-left">
+        <a href="https://github.com/Abdul-Rafy2005/Argent" target="_blank">
+          <div class="project__image-container weather">
+            <div class="project__image-image">
+              <img src="./assets/Argent.png" alt="Argent Double-Entry Financial Infrastructure" />
+            </div>
+          </div>
+        </a>
+        <div class="project__info">
           <h3 class="project__title">Argent<br />Double-Entry Financial Infrastructure</h3>
           <p class="project__description">Backend financial ledger API providing double-entry bookkeeping, wallet management, and balance tracking for multi-tenant SaaS platforms. Features Flyway migrations, idempotent transactions, environment-scoped sandbox/production isolation, audit logging, and CSV statement export.</p>
           <div class="project__tags">
@@ -285,40 +321,6 @@
           </div>
           <div class="project__links">
             <a href="https://github.com/Abdul-Rafy2005/Argent" target="_blank"
-              ><div class="project__live-2">learn more</div></a
-            >
-          </div>
-        </div>
-        <a href="https://github.com/Abdul-Rafy2005/Argent" target="_blank">
-          <div class="project__image-container todo">
-            <div class="project__image-image">
-              <img src="./assets/Argent.png" alt="Argent Double-Entry Financial Infrastructure" />
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="project project-left">
-        <a href="https://github.com/Abdul-Rafy2005/pulseflow" target="_blank">
-          <div class="project__image-container weather">
-            <div class="project__image-image">
-              <img src="./assets/pulseflow.png" alt="PulseFlow Event-Driven Analytics" />
-            </div>
-          </div>
-        </a>
-        <div class="project__info">
-          <h3 class="project__title">PulseFlow<br />Event-Driven Analytics</h3>
-          <p class="project__description">Backend analytics platform ingesting events via REST API, processed asynchronously through RabbitMQ with dead-letter queue handling and real-time stats cached in Redis. Includes JWT auth, rate limiting, and a live React dashboard over WebSocket.</p>
-          <div class="project__tags">
-            <span class="project__tag">Java</span>
-            <span class="project__tag">Spring Boot</span>
-            <span class="project__tag">RabbitMQ</span>
-            <span class="project__tag">Redis</span>
-            <span class="project__tag">Docker</span>
-            <span class="project__tag">React</span>
-          </div>
-          <div class="project__links">
-            <a href="https://github.com/Abdul-Rafy2005/pulseflow" target="_blank"
               ><div class="project__live-2">learn more</div></a
             >
           </div>
@@ -353,13 +355,33 @@
       </div>
 
       <div class="project project-left">
-        <a href="https://github.com/Abdul-Rafy2005/anvil" target="_blank">
+        <a href="https://github.com/Abdul-Rafy2005/pulseflow" target="_blank">
           <div class="project__image-container weather">
             <div class="project__image-image">
-              <img src="./assets/anvil.png" alt="Anvil Job Orchestration System" />
+              <img src="./assets/pulseflow.png" alt="PulseFlow Event-Driven Analytics" />
             </div>
           </div>
         </a>
+        <div class="project__info">
+          <h3 class="project__title">PulseFlow<br />Event-Driven Analytics</h3>
+          <p class="project__description">Backend analytics platform ingesting events via REST API, processed asynchronously through RabbitMQ with dead-letter queue handling and real-time stats cached in Redis. Includes JWT auth, rate limiting, and a live React dashboard over WebSocket.</p>
+          <div class="project__tags">
+            <span class="project__tag">Java</span>
+            <span class="project__tag">Spring Boot</span>
+            <span class="project__tag">RabbitMQ</span>
+            <span class="project__tag">Redis</span>
+            <span class="project__tag">Docker</span>
+            <span class="project__tag">React</span>
+          </div>
+          <div class="project__links">
+            <a href="https://github.com/Abdul-Rafy2005/pulseflow" target="_blank"
+              ><div class="project__live-2">learn more</div></a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="project project-right">
         <div class="project__info">
           <h3 class="project__title">Anvil<br />Job Orchestration System</h3>
           <p class="project__description">Enterprise-scale background job orchestration system with priority queueing, horizontally scalable workers, and cron/delayed scheduling. Ensures zero job loss via worker heartbeat monitoring, exponential backoff retries, a dead-letter queue, and live WebSocket status streaming.</p>
@@ -376,9 +398,23 @@
             >
           </div>
         </div>
+        <a href="https://github.com/Abdul-Rafy2005/anvil" target="_blank">
+          <div class="project__image-container todo">
+            <div class="project__image-image">
+              <img src="./assets/anvil.png" alt="Anvil Job Orchestration System" />
+            </div>
+          </div>
+        </a>
       </div>
 
-      <div class="project project-right">
+      <div class="project project-left">
+        <a href="https://github.com/Abdul-Rafy2005/-GameHub-store" target="_blank">
+          <div class="project__image-container weather">
+            <div class="project__image-image">
+              <img src="./assets/gamehub.png" alt="GameHub Digital Game Distribution Platform" />
+            </div>
+          </div>
+        </a>
         <div class="project__info">
           <h3 class="project__title">GameHub<br />Digital Game Distribution Platform</h3>
           <p class="project__description">Solo full-stack ASP.NET MVC application for managing a digital game catalog, with user management, activity logging, and a data backup module. Responsive frontend built with Bootstrap and JavaScript, backend structured around MVC architecture.</p>
@@ -394,23 +430,9 @@
             >
           </div>
         </div>
-        <a href="https://github.com/Abdul-Rafy2005/-GameHub-store" target="_blank">
-          <div class="project__image-container todo">
-            <div class="project__image-image">
-              <img src="./assets/gamehub.png" alt="GameHub Digital Game Distribution Platform" />
-            </div>
-          </div>
-        </a>
       </div>
 
-      <div class="project project-left">
-        <a href="https://github.com/Abdul-Rafy2005/homenest-app" target="_blank">
-          <div class="project__image-container weather">
-            <div class="project__image-image">
-              <img src="./assets/homenest.png" alt="HomeNest Rental and Booking Service" />
-            </div>
-          </div>
-        </a>
+      <div class="project project-right">
         <div class="project__info">
           <h3 class="project__title">HomeNest<br />Rental &amp; Booking Service</h3>
           <p class="project__description">Rental booking platform with role-based dashboards (guest, host, admin), image uploads, search/filter functionality, and booking conflict detection to prevent overlapping reservations.</p>
@@ -428,7 +450,15 @@
             >
           </div>
         </div>
+        <a href="https://github.com/Abdul-Rafy2005/homenest-app" target="_blank">
+          <div class="project__image-container todo">
+            <div class="project__image-image">
+              <img src="./assets/homenest.png" alt="HomeNest Rental and Booking Service" />
+            </div>
+          </div>
+        </a>
       </div>
+
 
     </section>
     <section class="contact" id="contact">
