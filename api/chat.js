@@ -34,7 +34,10 @@ ${CONTEXT}
         'Authorization': `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        // llama-3.3-70b-versatile was shut down by Groq on 2026-08-16.
+        // GROQ_MODEL lets a future retirement be fixed from Vercel settings without a code change.
+        model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
+        reasoning_effort: 'low',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: message.trim() },
